@@ -315,6 +315,7 @@ class SingBoxVpnService : VpnService(), PlatformInterface {
         networkCallback = null
     }
 
+    @Suppress("DEPRECATION")
     override fun getInterfaces(): NetworkInterfaceIterator {
         val result = mutableListOf<NetworkInterface>()
         val cm = getSystemService(ConnectivityManager::class.java)
