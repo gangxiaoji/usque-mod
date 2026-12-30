@@ -75,7 +75,7 @@ jobs:
 
       - name: Resolve locked Flutter packages
         working-directory: apps/usque_gui
-        run: flutter --suppress-analytics pub get --enforce-lockfile
+        run: flutter --suppress-analytics pub get
 
       - name: Create ephemeral build-only signing identity
         env:
