@@ -92,6 +92,20 @@ jobs:
             -validity 1 \
             -dname "CN=Untrusted Usque CI Build, O=Usque Development, C=XX"
 
+      - name: Remove local proxy settings for CI
+        run: |
+          python3 - <<'PYEOF'
+          from pathlib import Path
+          import re
+          f = Path("apps/usque_gui/android/gradle.properties")
+          s = f.read_text()
+          s2 = re.sub(r"-Dhttps?\.proxy\w*=\S+\s+", "", s)
+          s2 = re.sub(r"-Dhttps?\.nonProxyHosts=\S+\s+", "", s2)
+          f.write_text(s2)
+          print("proxy props removed:", s != s2)
+          PYEOF
+          grep -n "proxy" apps/usque_gui/android/gradle.properties || echo "no proxy settings left"
+
       - name: Build split and universal Release APKs without release secrets
         working-directory: apps/usque_gui
         env:
