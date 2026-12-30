@@ -99,8 +99,8 @@ jobs:
           import re
           f = Path("apps/usque_gui/android/gradle.properties")
           s = f.read_text()
-          s2 = re.sub(r"-Dhttps?\.proxy\w*=\S+\s+", "", s)
-          s2 = re.sub(r"-Dhttps?\.nonProxyHosts=\S+\s+", "", s2)
+          s2 = re.sub(r"[ \t]*-Dhttps?\.proxy\w*=\S+", "", s)
+          s2 = re.sub(r"[ \t]*-Dhttps?\.nonProxyHosts=\S+", "", s2)
           f.write_text(s2)
           print("proxy props removed:", s != s2)
           PYEOF
